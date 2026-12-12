@@ -2047,7 +2047,11 @@ p, li, summary { text-wrap: pretty; }
 .sc { background: radial-gradient(90% 70% at 0 0, var(--soft), #fff 62%) !important; overflow: visible; }
 .sc::before { content: ""; position: absolute; right: -10px; top: 40px; width: 250px; height: 250px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c) 22%, transparent), transparent 70%); pointer-events: none; }
 .sc > * { position: relative; }
-.sc-logo { position: absolute !important; }
+.sc-logo { position: absolute !important; top: -76px !important; right: 24px !important; z-index: 5; }
+.scs { padding-top: 84px !important; }
+#schools .crit { margin-top: 26px !important; padding-top: 40px !important; }
+.sc-nav { margin-top: 8px !important; }
+@media (max-width: 760px) { .sc-logo { top: -60px !important; right: 16px !important; } .scs { padding-top: 70px !important; } }
 .sc-tag { background: #fff; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c) 30%, #fff) inset; }
 .sc-ph { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
 .sc[data-o="0"] .sc-ph { transform: rotate(3deg); box-shadow: 0 26px 40px -18px color-mix(in srgb, var(--c) 70%, #000), 0 0 0 4px #fff; }
