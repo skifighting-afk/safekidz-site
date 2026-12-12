@@ -2049,6 +2049,27 @@ p, li, summary { text-wrap: pretty; }
 .sc > * { position: relative; }
 .sc-logo { position: absolute !important; top: -76px !important; right: 24px !important; z-index: 5; }
 .scs { padding-top: 84px !important; }
+
+/* schools v3 */
+.sc { grid-template-areas: "top ph" "f ph" "d ph" "tel ph" "bt bt" !important; }
+.sc-d { grid-area: d; margin: 0; display: grid; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c) 18%, #fff) inset; overflow: hidden; }
+.sc-d > div { display: grid; grid-template-columns: 72px 1fr; align-items: center; gap: 10px; padding: 10px 14px; }
+.sc-d > div + div { border-top: 1px dashed color-mix(in srgb, var(--c) 22%, #fff); }
+.sc-d dt { font: 800 12.5px/1.2 var(--sans, sans-serif); color: var(--c); }
+.sc-d dd { margin: 0; font: 700 14px/1.35 var(--sans, sans-serif); color: #2b2440; word-break: keep-all; }
+.sc[data-o="0"] .sc-ph { transform: none !important; }
+.sc { align-self: start; }
+@media (min-width: 761px) {
+  .sc { width: 780px !important; grid-template-columns: 1fr 228px !important; }
+  .sc-ph { align-self: stretch !important; display: flex; }
+  .sc-ph img { flex: 1; height: 100%; aspect-ratio: auto !important; min-height: 0; }
+  .sc-f b { white-space: normal; }
+}
+@media (max-width: 760px) {
+  .sc { grid-template-areas: "top ph" "f f" "d d" "tel tel" "bt bt" !important; }
+  .sc-d > div { grid-template-columns: 58px 1fr; padding: 9px 12px; }
+  .sc-d dd { font-size: 13px; }
+}
 #schools .crit { margin-top: 26px !important; padding-top: 40px !important; }
 .sc-nav { margin-top: 8px !important; }
 @media (max-width: 760px) { .sc-logo { top: -60px !important; right: 16px !important; } .scs { padding-top: 70px !important; } }
@@ -2446,21 +2467,25 @@ let done=0;const chk=()=>{if(done)return;const r=s.getBoundingClientRect();if(r.
 <div class="sc-top"><span class="sc-tag">곤지암 · 입점 스키스쿨</span><h3 class="sc-nm">아랑스키스쿨</h3><p class="sc-in">3~13세 아이들만을 위한 스키스쿨</p></div>
 <a class="sc-ph" href="https://xn--9i2b13st4b40r.com/" target="_blank" rel="noopener noreferrer" aria-label="아랑스키스쿨 홈페이지 열기"><img src="sch/arang_top.webp" alt="아랑스키스쿨 홈페이지 첫 화면" loading="lazy"></a>
 <ol class="sc-f"><li><i>01</i><span><b>어린이 12,000명</b> 지도</span></li><li><i>02</i><span><b>5년차</b> 베테랑 강사진</span></li><li><i>03</i><span><b>1:1~1:4</b> 소수정예</span></li></ol>
+<dl class="sc-d"><div><dt>대상</dt><dd>3~13세 어린이</dd></div><div><dt>담당</dt><dd>한 회권 한 선생님 고정</dd></div><div><dt>기록</dt><dd>강습마다 성장일지</dd></div></dl>
 <a class="sc-tel" href="tel:01023922636"><small>전화 상담</small>010-2392-2636</a>
 <div class="sc-bt"><a class="sc-go" href="https://xn--9i2b13st4b40r.com/" target="_blank" rel="noopener noreferrer">홈페이지 바로가기</a><a class="sc-kk" href="https://pf.kakao.com/_NVWCxj" target="_blank" rel="noopener noreferrer">카카오톡 상담</a></div></article><article class="sc sk3-raon" style="--c:#1f9d6e;--soft:#e4f6ee"><img class="sc-logo" src="sch/raon_logo.png" alt="라온스키스쿨 로고">
 <div class="sc-top"><span class="sc-tag">곤지암 · 입점 스키스쿨</span><h3 class="sc-nm">라온스키스쿨</h3><p class="sc-in">유아·어린이 맞춤 스키강습 전문</p></div>
 <a class="sc-ph" href="https://www.raonski.com/" target="_blank" rel="noopener noreferrer" aria-label="라온스키스쿨 홈페이지 열기"><img src="sch/shot_raon.webp" alt="라온스키스쿨 홈페이지 첫 화면" loading="lazy"></a>
-<ol class="sc-f"><li><i>01</i><span><b>레벨3</b> 감독 운영</span></li><li><i>02</i><span><b>주니어</b> 기술등급제</span></li><li><i>03</i><span><b>유아·어린이</b> 맞춤 강습</span></li></ol>
+<ol class="sc-f"><li><i>01</i><span><b>KSIA 레벨3</b> 감독 운영</span></li><li><i>02</i><span><b>주니어</b> 기술등급제</span></li><li><i>03</i><span><b>1:1~1:4</b> 2시간 강습</span></li></ol>
+<dl class="sc-d"><div><dt>설립</dt><dd>2010년 · 16년차</dd></div><div><dt>대상</dt><dd>5세 유아 ~ 주니어</dd></div><div><dt>포함</dt><dd>장비 · 사진·영상 · 피드백</dd></div></dl>
 <a class="sc-tel" href="tel:01050793321"><small>전화 상담</small>010-5079-3321</a>
 <div class="sc-bt"><a class="sc-go" href="https://www.raonski.com/" target="_blank" rel="noopener noreferrer">홈페이지 바로가기</a></div></article><article class="sc sk3-skids" style="--c:#e8920c;--soft:#fff3df"><img class="sc-logo" src="img/skiz_logo.png" alt="스키즈스키스쿨 로고">
 <div class="sc-top"><span class="sc-tag">곤지암 · 입점 스키스쿨</span><h3 class="sc-nm">스키즈스키스쿨</h3><p class="sc-in">수준별 커리큘럼 어린이 스키 아카데미</p></div>
 <a class="sc-ph" href="https://skidsschool.com/" target="_blank" rel="noopener noreferrer" aria-label="스키즈스키스쿨 홈페이지 열기"><img src="sch/shot_skids.webp" alt="스키즈스키스쿨 홈페이지 첫 화면" loading="lazy"></a>
-<ol class="sc-f"><li><i>01</i><span><b>코치매칭</b> 시스템</span></li><li><i>02</i><span><b>공인</b> 기술등급제</span></li><li><i>03</i><span><b>강습</b> 인증서</span></li></ol>
+<ol class="sc-f"><li><i>01</i><span><b>3,000회+</b> 강습</span></li><li><i>02</i><span><b>재등록 90%</b> 학부모 선택</span></li><li><i>03</i><span><b>공인</b> 기술등급제</span></li></ol>
+<dl class="sc-d"><div><dt>클래스</dt><dd>베이직~대회 6단계</dd></div><div><dt>코치</dt><dd>성향·수준 맞춤 매칭</dd></div><div><dt>장소</dt><dd>곤지암 · 지산</dd></div></dl>
 <a class="sc-tel" href="tel:01051599830"><small>전화 상담</small>010-5159-9830</a>
 <div class="sc-bt"><a class="sc-go" href="https://skidsschool.com/" target="_blank" rel="noopener noreferrer">홈페이지 바로가기</a><a class="sc-kk" href="https://pf.kakao.com/_xldxdQb" target="_blank" rel="noopener noreferrer">카카오톡 상담</a></div></article><article class="sc sk3-hlab" style="--c:#1f2a52;--soft:#e9edf7"><img class="sc-logo" src="sch/hlab_logo.png" alt="H SKI LAB 로고">
 <div class="sc-top"><span class="sc-tag">곤지암 · 입점 스키스쿨</span><h3 class="sc-nm">H SKI LAB</h3><p class="sc-in">국내 최정상 프로와 전문 코치진이 이끄는 레슨</p></div>
 <a class="sc-ph" href="https://www.instagram.com/hski_lab/" target="_blank" rel="noopener noreferrer" aria-label="H SKI LAB 인스타그램 열기"><img src="sch/hlab_shot.webp" alt="H SKI LAB 안내 화면" loading="lazy"></a>
-<ol class="sc-f"><li><i>01</i><span><b>김하영 · 이현지</b> 프로</span></li><li><i>02</i><span><b>전국 기술선수권</b> 우승</span></li><li><i>03</i><span><b>국가대표</b> 출신</span></li></ol>
+<ol class="sc-f"><li><i>01</i><span><b>팀한솔</b> 프로 2인</span></li><li><i>02</i><span><b>인터스키</b> 국가대표</span></li><li><i>03</i><span><b>알파인</b> 선수 출신</span></li></ol>
+<dl class="sc-d"><div><dt>김하영</dt><dd>2021 전국스키기술선수권 종합 우승</dd></div><div><dt>이현지</dt><dd>2022 전국스키기술선수권 우승</dd></div><div><dt>소속</dt><dd>팀한솔(KO-STA) 프로</dd></div></dl>
 <a class="sc-tel" href="https://www.instagram.com/hski_lab/" target="_blank" rel="noopener noreferrer"><small>인스타그램</small>@hski_lab</a>
 <div class="sc-bt"><a class="sc-go" href="https://www.instagram.com/hski_lab/" target="_blank" rel="noopener noreferrer">인스타그램 보기</a><a class="sc-kk" href="https://pf.kakao.com/_xaLqaX" target="_blank" rel="noopener noreferrer">카카오톡 상담</a></div></article></div><div class="sc-nav"><button type="button" class="sc-pv" aria-label="이전 스키스쿨">‹</button><span class="sc-dots"></span><button type="button" class="sc-nx" aria-label="다음 스키스쿨">›</button></div></div><img class="dd" src="lw/heart.webp" alt="" aria-hidden="true" style="right:6%;top:70px;width:60px"><img class="dd" src="lw/flower.webp" alt="" aria-hidden="true" style="left:5%;top:120px;width:64px">
 <div class="crit" id="criteria">
