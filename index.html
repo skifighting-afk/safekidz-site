@@ -2631,20 +2631,21 @@ html body .sk #location .loc2-i{grid-template-columns:1fr 1fr!important;gap:10px
 html body .sk #location .loc2-i li{position:relative;padding:18px 20px!important;border-radius:20px;background:#fff;border:1.5px solid #f3dcea;box-shadow:0 14px 26px -20px rgb(200 60 130/.5)}
 html body .sk #location .loc2-i li.li-ad,html body .sk #location .loc2-i li:last-child{grid-column:1/-1}
 html body .sk #location .loc2-i small{font:900 13px/1 var(--sans)!important;color:#ff3d7f}
-html body .sk #location .loc2-i b{font:900 22px/1.3 var(--sans)!important;color:#2b2140;word-break:keep-all}
+html body .sk #location .loc2-i b{font:800 19px/1.3 var(--sans)!important;color:#2b2140;word-break:keep-all}
 html body .sk #location .loc2-i b a{color:inherit;text-decoration:none;font:inherit!important}
 html body .sk #location .loc2-i span{font:600 13.5px/1.35 var(--sans)!important;color:#8a7fa8}
 #location .cpy{position:absolute;right:16px;top:16px;height:36px;padding:0 14px;border:0;border-radius:10px;background:#fff0f6;color:#ff3d7f;font:800 13px/1 var(--sans);cursor:pointer}
 #location .loc2-mh{margin:8px 0 0;font:900 16px/1 var(--sans);color:#2b2140}
-html body .sk #location .loc2-m{grid-template-columns:1fr!important;gap:10px!important}
-#location .loc2-m a.mp{display:flex;align-items:center;gap:14px;height:76px;padding:0 20px 0 14px;border-radius:18px;text-decoration:none;box-shadow:0 16px 26px -18px rgb(0 0 0/.45)}
-#location .loc2-m em{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:rgb(255 255 255/.25);font:900 24px/1 "Fredoka",var(--sans);font-style:normal}
-#location .loc2-m span{flex:1;display:grid;gap:4px;text-align:left}
-#location .loc2-m span b{font:900 20px/1.1 var(--sans)}
-#location .loc2-m span small{font:700 13px/1 var(--sans);opacity:.85}
-#location .loc2-m i{font-style:normal;font-size:24px;font-weight:900}
-#location .loc2-m .nv{background:#03c75a;color:#fff!important} #location .loc2-m .kk{background:#fee500;color:#2b1a00!important} #location .loc2-m .kk em{background:rgb(0 0 0/.08)} #location .loc2-m .gg{background:#2f2a4a;color:#fff!important}
-@media (max-width:760px){html body .sk #location .loc2-i li{padding:14px!important}html body .sk #location .loc2-i b{font-size:17px!important}html body .sk #location .loc2-i small{font-size:12px!important}html body .sk #location .loc2-i span{font-size:12px!important}#location .cpy{position:static;justify-self:start;margin-top:6px}#location .loc2-m a.mp{height:66px}#location .loc2-m span b{font-size:18px}}
+html body .sk #location .loc2-m{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+#location .loc2-m a.mp{display:flex;align-items:center;gap:10px;height:58px;padding:0 12px;border-radius:14px;background:#fff!important;border:1.5px solid #efe3f0;text-decoration:none;color:#2b2140!important;transition:transform .2s,box-shadow .2s}
+#location .loc2-m a.mp:hover{transform:translateY(-2px);box-shadow:0 12px 20px -14px rgb(120 60 160/.6)}
+#location .loc2-m em{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;font:900 15px/1 "Fredoka",var(--sans);font-style:normal;color:#fff}
+#location .loc2-m span{flex:1;min-width:0;text-align:left}
+#location .loc2-m span b{font:800 15px/1.2 var(--sans);white-space:nowrap}
+#location .loc2-m span small{display:none}
+#location .loc2-m i{font-style:normal;font-size:15px;font-weight:800;color:#b9aec8}
+#location .loc2-m .nv em{background:#03c75a} #location .loc2-m .kk em{background:#fee500;color:#2b1a00} #location .loc2-m .gg em{background:#4285f4}
+@media (max-width:760px){html body .sk #location .loc2-i li{padding:14px!important}html body .sk #location .loc2-i b{font-size:17px!important}html body .sk #location .loc2-i small{font-size:12px!important}html body .sk #location .loc2-i span{font-size:12px!important}#location .cpy{position:static;justify-self:start;margin-top:6px}#location .loc2-m a.mp{height:auto;flex-direction:column;gap:6px;padding:12px 4px}#location .loc2-m span{text-align:center}#location .loc2-m span b{font-size:13px}#location .loc2-m i{display:none}}
 </style>
 <script>document.addEventListener('click',function(e){var b=e.target.closest('#location .cpy');if(!b)return;var t=b.dataset.cp;var done=function(){b.textContent='복사됨';setTimeout(function(){b.textContent='주소 복사'},1500)};try{navigator.clipboard.writeText(t).then(done,done)}catch(_){done()}});</script>
 </div></div></section>
