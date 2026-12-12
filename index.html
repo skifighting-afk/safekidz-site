@@ -2498,17 +2498,16 @@ let done=0;const chk=()=>{if(done)return;const r=s.getBoundingClientRect();if(r.
 <p class="cs-sub">정상가 기준 · 4시간 / 6시간 대여</p>
 <ul class="pr2-g"><li style="--c:#ff4f95;--l:#ffe3ee"><div class="pr2-ph"><img src="cut/ski1.webp" alt="" aria-hidden="true"></div><div class="pr2-tx"><h3>장비</h3><small>스키 / 보드</small></div><dl><div><dt>4시간</dt><dd><b>20,000</b>원</dd></div><div><dt>6시간</dt><dd><b>30,000</b>원</dd></div></dl></li><li style="--c:#8a5cf6;--l:#efe7ff"><div class="pr2-ph"><img src="cut/float2.webp" alt="" aria-hidden="true"></div><div class="pr2-tx"><h3>일반 의류</h3><small>상의 / 하의</small></div><dl><div><dt>4시간</dt><dd><b>20,000</b>원</dd></div><div><dt>6시간</dt><dd><b>30,000</b>원</dd></div></dl></li><li style="--c:#f59e0b;--l:#fff3d6"><div class="pr2-ph"><img src="cut/float1.webp" alt="" aria-hidden="true"></div><div class="pr2-tx"><h3>프리미엄 의류</h3><small>상의 / 하의</small></div><dl><div><dt>4시간</dt><dd><b>30,000</b>원</dd></div><div><dt>6시간</dt><dd><b>40,000</b>원</dd></div></dl></li><li style="--c:#14a3d9;--l:#dff4ff"><div class="pr2-ph"><img src="cut/pk1.webp" alt="" aria-hidden="true"></div><div class="pr2-tx"><h3>점프수트</h3><small>올인원</small></div><dl><div><dt>4시간</dt><dd><b>30,000</b>원</dd></div><div><dt>6시간</dt><dd><b>40,000</b>원</dd></div></dl></li></ul>
 <div class="pr2-acc"><p class="pr2-al">소품 대여</p><ul><li><span>헬멧</span><b>5,000<i>원</i></b></li><li><span>고글</span><b>5,000<i>원</i></b></li><li><span>보호대</span><b>5,000<i>원</i></b></li><li><span>바이저헬멧</span><b>20,000<i>원</i></b></li></ul></div>
-<div class="pr2-dc"><div class="pr2-dct"><b>입점 스키스쿨 수강생은 할인가</b><span>위 가격은 정상가예요. 할인 금액은 다니는 스키스쿨마다 달라요.</span></div><a href="#schools">입점 스키스쿨 보기</a></div>
+<div class="pr2-dc"><p class="pr2-dch">이용 안내</p><ul><li>위 금액은 정상가 기준입니다.</li><li>제휴 스키스쿨 수강생은 스키스쿨별 제휴 가격이 적용됩니다.</li><li>제휴 가격은 스키스쿨마다 다르며, 정상가와 다를 수 있습니다.</li></ul></div>
 <style>
 #price .pr2-g>li::before{content:"정상가";position:absolute;top:12px;left:12px;z-index:1;padding:6px 9px;border-radius:8px;background:#fff;color:var(--c);font:900 12px/1 var(--sans,sans-serif);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--c) 30%,#fff) inset}
-#price .pr2-dc{width:min(1100px,100%);margin:20px auto 0;display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:22px;background:linear-gradient(110deg,#ff3d7f,#ff7aa8 55%,#b07bff);color:#fff;box-shadow:0 24px 40px -24px rgb(224 55 127/.8);text-align:left}
+#price .pr2-dc{width:min(1100px,100%);margin:20px auto 0;padding:18px 22px;border-radius:16px;background:rgb(255 255 255/.85);border:1.5px solid #f3d6e3;text-align:left;color:#5a4d66}
 #price .pr2-acc,#price .pr2-dc,#price .pr2-g{box-sizing:border-box}
-#price .pr2-dct{flex:1;display:grid;gap:6px}
-#price .pr2-dct b{font:900 24px/1.2 var(--sans,sans-serif);letter-spacing:-.03em}
-#price .pr2-dct span{font:700 15px/1.45 var(--sans,sans-serif);opacity:.95;word-break:keep-all}
-#price .pr2-dc a{flex:none;display:flex;align-items:center;height:52px;padding:0 20px;border-radius:14px;background:#fff;color:#ff3d7f!important;font:900 16px/1 var(--sans,sans-serif);text-decoration:none}
-#price .pr2-dc a::after{content:"→";margin-left:8px}
-@media (max-width:760px){#price .pr2-dc{flex-direction:column;align-items:stretch;gap:14px;padding:18px}#price .pr2-dct b{font-size:20px}#price .pr2-dct span{font-size:13.5px}#price .pr2-dc a{justify-content:center;height:48px;font-size:15px}#price .pr2-g>li::before{top:8px;left:8px;padding:5px 7px;font-size:11px}}
+#price .pr2-dch{margin:0 0 10px;font:900 15px/1 var(--sans,sans-serif);color:#3a2b4a}
+#price .pr2-dc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#price .pr2-dc li{position:relative;padding-left:18px;font:600 14px/1.5 var(--sans,sans-serif);word-break:keep-all}
+#price .pr2-dc li::before{content:"※";position:absolute;left:0;top:0;color:#ff4f95;font-weight:800}
+@media (max-width:760px){#price .pr2-dc{padding:14px 16px}#price .pr2-dc li{font-size:13px}#price .pr2-g>li::before{top:8px;left:8px;padding:5px 7px;font-size:11px}}
 html body .sk #price h2.pr-t2{width:min(620px,86%)!important;margin:10px auto 6px!important}
 #price .pr2-g{list-style:none;margin:30px auto 0;padding:0;width:min(1100px,100%);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 #price .pr2-g>li{position:relative;display:flex;flex-direction:column;border-radius:24px;background:#fff;box-shadow:0 0 0 2px #fff,0 0 0 3.5px color-mix(in srgb,var(--c) 35%,#fff),0 26px 40px -26px var(--c);overflow:hidden;transition:transform .35s}
