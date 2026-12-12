@@ -2352,8 +2352,6 @@ const run=()=>{s.classList.add('on');s.querySelectorAll('[data-count]').forEach(
 let done=0;const chk=()=>{if(done)return;const r=s.getBoundingClientRect();if(r.top<innerHeight*.85&&r.bottom>0){done=1;run();removeEventListener('scroll',chk)}};addEventListener('scroll',chk,{passive:true});addEventListener('load',chk);chk()})()</script>
 </section>
 <section id="perks" class="ls pk3">
-<h2 class="lt-img sm"><img src="tp/b_title_c.webp" alt="BENEFIT 수강생 혜택"></h2>
-<p class="cs-sub">세이프키즈 입점 스키스쿨 수강생만 받을 수 있어요</p>
 
 <div class="pkx" id="pickup-b"><img class="bg" src="pk/bg.webp" alt="" aria-hidden="true">
 
@@ -2786,4 +2784,4 @@ html body .sk #schools h2.crit-ti img{width:100%!important;height:auto!important
 html body .sk section:is(#items,#new,#location) h2.lt-img.lt-img{width:min(900px,94%)!important}
 html body .sk :is(#instagram,#faq) h2.lt2{font-size:clamp(40px,4.6vw,60px)!important;line-height:1.2!important}
 @media (max-width:760px){html body .sk section:is(#reviews,#lookbook,#items,#new,#store,#compare,#perks,#schools,#price,#last,#location) h2.lt-img,html body .sk .ls-brand2 h2.lt-img{width:92%!important;margin:10px auto 8px!important}html body .sk section:is(#items,#new,#location) h2.lt-img.lt-img{width:100%!important}html body .sk #schools h2.crit-ti{width:92%!important}html body .sk :is(#instagram,#faq) h2.lt2{font-size:34px!important}}
-</style>
+</style><style id="pk-top">html body .sk section#perks.pk3{padding-top:0!important}html body .sk #perks .pkx{padding-top:70px!important}@media (max-width:760px){html body .sk #perks .pkx{padding-top:44px!important}}</style>
