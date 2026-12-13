@@ -2380,12 +2380,11 @@ let done=0;const chk=()=>{if(done)return;const r=s.getBoundingClientRect();if(r.
 
 <div class="hd"><img src="cv/pk_title.webp" alt="스키장 꼭대기 픽업 서비스"></div>
 
-<figure class="van2"><div class="pk-em" role="img" aria-label="곤지암 유일 스키장 픽업 서비스"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="pkEmG" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#4b3a86"/><stop offset="1" stop-color="#2a1f52"/></radialGradient><path id="pkEmR" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs>
-<circle cx="100" cy="100" r="98" fill="#ffc928"/><circle cx="100" cy="100" r="92" fill="url(#pkEmG)"/><circle cx="100" cy="100" r="64" fill="none" stroke="#ffc928" stroke-width="2" stroke-dasharray="2 5"/>
-<g class="pk-em-r"><text font-size="12.5" font-weight="900" letter-spacing="3.2" fill="#ffd95a" font-family="Fredoka,Noto Sans KR,sans-serif"><textPath href="#pkEmR">SAFE KIDZ ★ SKI RESORT PICKUP ★ SAFE KIDZ ★ SKI RESORT PICKUP ★</textPath></text></g>
-<text x="100" y="78" text-anchor="middle" font-size="15" font-weight="800" fill="#ffd95a" font-family="Noto Sans KR,sans-serif">곤지암</text>
-<text x="100" y="114" text-anchor="middle" font-size="38" font-weight="900" fill="#fff" font-family="Noto Sans KR,sans-serif">유일</text>
-<text x="100" y="136" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffd95a" font-family="Noto Sans KR,sans-serif">스키장 픽업 서비스</text></svg></div><img src="cv/van.webp" alt="스키장 꼭대기에서 장비를 전달하는 세이프키즈 픽업 차량"></figure>
+<figure class="van2"><div class="pk-em" role="img" aria-label="곤지암 유일 스키장 픽업 서비스"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="pkEmB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7aa8"/><stop offset="1" stop-color="#a77bff"/></linearGradient></defs>
+<circle cx="100" cy="100" r="98" fill="url(#pkEmB)"/><circle cx="100" cy="100" r="88" fill="#fff"/><circle class="pk-em-r" cx="100" cy="100" r="80" fill="none" stroke="#ffb3cf" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/>
+<text x="100" y="66" text-anchor="middle" font-size="19" font-weight="900" fill="#7c4dff" font-family="Noto Sans KR,sans-serif">곤지암</text>
+<text x="100" y="113" text-anchor="middle" font-size="50" font-weight="900" fill="#ff3d7f" font-family="Noto Sans KR,sans-serif" letter-spacing="-1">유일</text>
+<rect x="34" y="124" width="132" height="34" rx="9" fill="#ff3d7f"/><text x="100" y="147" text-anchor="middle" font-size="17" font-weight="900" fill="#fff" font-family="Noto Sans KR,sans-serif">스키장 픽업</text></svg></div><img src="cv/van.webp" alt="스키장 꼭대기에서 장비를 전달하는 세이프키즈 픽업 차량"></figure>
 <div class="hero"><ul class="pks">
 <li><img src="pk/i1.webp" alt=""><span><small>아침에 줄 서서 장비 고를 필요 없이</small><strong>렌탈샵 <em>방문 0번</em></strong></span><span class="stamp">방문 필요 없음</span></li>
 <li><img src="pk/i2.webp" alt=""><span><small>세이프키즈 직원이 스키장 꼭대기까지</small><strong>장비를 <em>직접 가져다드려요</em></strong></span></li>
@@ -2871,10 +2870,24 @@ html body .sk #criteria.stp .cr-st::before{content:"";position:absolute;inset:-3
 <style id="sct-hide">html body .sk #schools .sct{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;margin:0!important;padding:0!important}html body .sk #schools .mq-i{cursor:pointer}</style>
 <script>(function(){var q=document.querySelector('#schools .mq');if(!q)return;q.addEventListener('click',function(e){var i=e.target.closest('.mq-i');if(!i)return;var m=(i.className.match(/mq-(arang|raon|skids|hlab)/)||[])[1];var b=m&&document.querySelector('#schools .sct button[data-k="'+m+'"]');if(b)b.click()})})();</script>
 <style id="pk-em">html body .sk .pkx .van2{position:relative!important;overflow:visible!important}
-html body .sk .pk-em{position:absolute;z-index:3;left:-96px;top:-70px;width:196px;height:196px;border-radius:50%;filter:drop-shadow(0 16px 22px rgb(40 20 90/.45));rotate:-10deg;animation:pkEmIn .6s .2s cubic-bezier(.25,1.4,.5,1) both}
+html body .sk .pk-em{position:absolute;z-index:3;left:-96px;top:-70px;width:196px;height:196px;border-radius:50%;filter:drop-shadow(0 14px 20px rgb(200 60 130/.4));rotate:-8deg;animation:pkEmIn .6s .2s cubic-bezier(.25,1.4,.5,1) both}
 html body .sk .pk-em svg{display:block;width:100%;height:100%}
-html body .sk .pk-em-r{transform-origin:100px 100px;animation:pkEmSpin 22s linear infinite}
+html body .sk .pk-em-r{transform-origin:100px 100px;animation:pkEmSpin 30s linear infinite}
 @keyframes pkEmSpin{to{transform:rotate(360deg)}}@keyframes pkEmIn{from{opacity:0;scale:2.4}}
 @media(max-width:1100px){html body .sk .pk-em{left:-28px;top:-56px;width:160px;height:160px}}
-@media(max-width:760px){html body .sk .pk-em{left:-34px;top:-22px;width:104px;height:104px}}
+@media(max-width:760px){html body .sk .pk-em{left:-30px;top:-24px;width:116px;height:116px}}
 @media(prefers-reduced-motion:reduce){html body .sk .pk-em,html body .sk .pk-em-r{animation:none}}</style><style id="rv-ar">html body .sk .ltr-paper img{height:auto!important;aspect-ratio:3/2!important}</style>
+<style id="m-size">@media(max-width:760px){
+html body .sk section:is(#reviews,#lookbook,#items,#new,#store,#compare,#perks,#schools,#price,#last,#location) h2.lt-img,html body .sk .ls-brand2 h2.lt-img{width:76%!important}
+html body .sk section:is(#items,#new,#location) h2.lt-img.lt-img{width:84%!important}html body .sk #schools h2.crit-ti{width:78%!important}
+html body .sk #perks .hd{width:72%!important;margin-left:auto!important;margin-right:auto!important}html body .sk #perks .hd img{width:100%!important;height:auto!important}
+html body .sk #pickup h2.pk-t2{width:70%!important}
+html body .sk .hn6-title,html body .sk .hn6 h1{max-width:90%;margin-left:auto;margin-right:auto}
+html body .sk #store .st-tour li{grid-template-columns:120px 1fr!important;gap:12px!important;padding:10px!important;align-items:center}
+html body .sk #store .st-tour figure{aspect-ratio:1/1!important;border-radius:14px!important}
+html body .sk #store .st-tour li h3{font-size:16px!important;margin:4px 0!important}html body .sk #store .st-tour li p{font-size:12.5px!important;line-height:1.5!important}
+html body .sk #store .st-tour li::after{font-size:44px!important}
+html body .sk #store .st-hero>img{aspect-ratio:16/11!important}
+html body .sk #items .lv3 img,html body .sk #items figure img{max-height:240px;object-fit:cover}
+html body .sk .loc-map img,html body .sk #location .map img{max-height:220px;object-fit:cover}
+}</style>
