@@ -83,7 +83,7 @@ label.f{display:block;font-weight:800;font-size:13px;color:var(--sub);margin:14p
 .done{text-align:center;padding:28px 20px}.done .code{font:900 46px/1 Fredoka,var(--sans);letter-spacing:.12em;color:var(--pink);margin:14px 0 4px}
 .done .sum{text-align:left;margin-top:16px}
 .lnk{display:inline-block;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font-weight:800;font-size:13px;cursor:pointer;margin-top:14px;text-decoration:none}
-.bk{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px}.bk b{font:900 15px/1.3 var(--sans)}.bk p{font-size:13px;color:var(--sub);margin-top:4px}
+.bk{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px}.bk .bka{display:flex;gap:8px;margin-top:10px}.bk .bka button{flex:1;height:40px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:800 14px/1 var(--sans);cursor:pointer}.bk .bka .x{color:#d33}.bk .bke{margin-top:10px;display:grid;gap:8px}.bk .bke select,.bk .bke input{height:42px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;font:700 15px var(--sans);width:100%}.bk .bke .ok{height:44px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:800 15px/1 var(--sans)}.bk b{font:900 15px/1.3 var(--sans)}.bk p{font-size:13px;color:var(--sub);margin-top:4px}
 .st{float:right;padding:4px 8px;border-radius:7px;font:800 12px/1 var(--sans);background:#e4f6ee;color:var(--ok)}
 .tag{display:inline-block;padding:4px 8px;border-radius:6px;background:#fff3d6;color:#8a5a00;font:800 11px/1 var(--sans);margin-left:6px;vertical-align:middle}
 .foot{text-align:center;font-size:13px;color:var(--sub);margin-top:18px}.foot a{font-weight:800;color:var(--pink-d);text-decoration:none}
@@ -201,9 +201,17 @@ label.f{display:block;font-weight:800;font-size:13px;color:var(--sub);margin:14p
  $('#again').onclick=()=>{S.date='';S.pick='';S.ret='';step(1);all()};
  function tab(t){document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));if(t==='mine'){['#s1','#s2','#s3','#sd'].forEach(s=>$(s).hidden=true);$('#mine').hidden=false;$('#bar').hidden=true;$('#steps').hidden=true}else{step(1);all()}}
  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
- async function mine(){$('#mErr').textContent='';try{const j=await call({action:'mine',phone:$('#mPhone').value,code:$('#mCode').value.trim()});
-   $('#mList').innerHTML=j.list.length?j.list.map(k=>`<div class="bk"><span class="st">${esc(k.status==='결제완료'?'예약 완료':k.status)}</span><b>${dL(k.date)}</b><p>${k.pick} 수령 → ${k.ret} 반납 · ${esc(k.school)} · 장비 ${k.people}대</p></div>`).join('')+`<p class="hint" style="margin-top:12px">변경·취소는 <a href="tel:${j.tel.replace(/\D/g,'')}">${esc(j.tel)}</a>로 연락 주세요</p>`:'<p class="empty" style="margin-top:12px">다가오는 예약이 없어요</p>'}
+ let M=null;
+ const bkH=k=>`<div class="bk" data-id="${esc(k.id)}"><span class="st">${esc(k.status==='결제완료'?'예약 완료':k.status)}</span><b>${dL(k.date)}</b><p>${k.pick} 수령 → ${k.ret} 반납 · ${esc(k.school)} · 장비 ${k.people}대</p>${k.can?`<div class="bka"><button type="button" data-mv="${esc(k.id)}">변경</button><button type="button" class="x" data-cx="${esc(k.id)}">취소</button></div>`:''}<div class="bke" hidden></div></div>`;
+ async function mine(){$('#mErr').textContent='';try{const ph=$('#mPhone').value,cd=$('#mCode').value.trim(),j=await call({action:'mine',phone:ph,code:cd});M={...j,phone:ph,code:cd};
+   $('#mList').innerHTML=j.list.length?j.list.map(bkH).join('')+`<p class="hint" style="margin-top:12px">변경·취소는 픽업 2일 전까지 · 문의 <a href="tel:${j.tel.replace(/\D/g,'')}">${esc(j.tel)}</a></p>`:'<p class="empty" style="margin-top:12px">다가오는 예약이 없어요</p>'}
   catch(e){$('#mErr').textContent=e.message;$('#mList').innerHTML=''}}
+ /* 12/19 대표: 고객이 내 예약에서 직접 변경·취소 (서버 safekidz-pickup change·cancel · 2일 전까지) */
+ $('#mList').onclick=async e=>{const b=e.target.closest('button');if(!b||!M)return;const box=b.closest('.bk'),id=box&&box.dataset.id,k=M.list.find(x=>x.id===id);if(!k)return;
+  if(b.dataset.mv){const ed=box.querySelector('.bke');ed.hidden=!ed.hidden;if(!ed.hidden)ed.innerHTML=`<input type="date" class="d" value="${k.date}" min="${M.cut}" max="${M.to}"><select class="p">${M.pick.map(h=>`<option value="${h}" ${h===k.pick?'selected':''}>수령 ${h}</option>`).join('')}</select><select class="r">${M.ret.map(h=>`<option value="${h}" ${h===k.ret?'selected':''}>반납 ${h}</option>`).join('')}</select><button type="button" class="ok" data-sv="1">변경 저장</button>`;return}
+  try{if(b.dataset.sv){const d=box.querySelector('.d').value,p=box.querySelector('.p').value,r=box.querySelector('.r').value;if(r<=p)throw new Error('반납 시간은 수령 시간 뒤로 골라 주세요');b.disabled=true;await call({action:'change',phone:M.phone,code:M.code,id,date:d,pick:p,ret:r});}
+   else if(b.dataset.cx){if(!confirm(`${dL(k.date)} 픽업을 취소할까요?\n카드 결제 ${won(k.amount)}이 취소돼요.`))return;b.disabled=true;await call({action:'cancel',phone:M.phone,code:M.code,id});}
+   else return;await mine();$('#mErr').textContent=b.dataset.cx?'취소했어요':'변경했어요'}catch(er){b.disabled=false;$('#mErr').textContent=er.message}};
  $('#mGo').onclick=mine;
  try{const l=JSON.parse(localStorage.getItem('skp_last')||'null');if(l&&!$('#mPhone').value){$('#mPhone').value=fmtPh(l.phone);$('#mCode').value=l.code}}catch(e){}
  all();
