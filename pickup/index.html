@@ -203,7 +203,7 @@ label.f{display:block;font-weight:800;font-size:13px;color:var(--sub);margin:14p
  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
  let M=null;
  const bkH=k=>`<div class="bk" data-id="${esc(k.id)}"><span class="st">${esc(k.status==='결제완료'?'예약 완료':k.status)}</span><b>${dL(k.date)}</b><p>${k.pick} 수령 → ${k.ret} 반납 · ${esc(k.school)} · 장비 ${k.people}대</p>${k.can?`<div class="bka"><button type="button" data-mv="${esc(k.id)}">변경</button><button type="button" class="x" data-cx="${esc(k.id)}">취소</button></div>`:''}<div class="bke" hidden></div></div>`;
- async function mine(){$('#mErr').textContent='';try{const ph=$('#mPhone').value,cd=$('#mCode').value.trim(),j=await call({action:'mine',phone:ph,code:cd});M={...j,phone:ph,code:cd};
+ async function mine(){$('#mErr').textContent='';$('#mErr').style.color='';try{const ph=$('#mPhone').value,cd=$('#mCode').value.trim(),j=await call({action:'mine',phone:ph,code:cd});M={...j,phone:ph,code:cd};
    $('#mList').innerHTML=j.list.length?j.list.map(bkH).join('')+`<p class="hint" style="margin-top:12px">변경·취소는 픽업 2일 전까지 · 문의 <a href="tel:${j.tel.replace(/\D/g,'')}">${esc(j.tel)}</a></p>`:'<p class="empty" style="margin-top:12px">다가오는 예약이 없어요</p>'}
   catch(e){$('#mErr').textContent=e.message;$('#mList').innerHTML=''}}
  /* 12/19 대표: 고객이 내 예약에서 직접 변경·취소 (서버 safekidz-pickup change·cancel · 2일 전까지) */
@@ -211,7 +211,7 @@ label.f{display:block;font-weight:800;font-size:13px;color:var(--sub);margin:14p
   if(b.dataset.mv){const ed=box.querySelector('.bke');ed.hidden=!ed.hidden;if(!ed.hidden)ed.innerHTML=`<input type="date" class="d" value="${k.date}" min="${M.cut}" max="${M.to}"><select class="p">${M.pick.map(h=>`<option value="${h}" ${h===k.pick?'selected':''}>수령 ${h}</option>`).join('')}</select><select class="r">${M.ret.map(h=>`<option value="${h}" ${h===k.ret?'selected':''}>반납 ${h}</option>`).join('')}</select><button type="button" class="ok" data-sv="1">변경 저장</button>`;return}
   try{if(b.dataset.sv){const d=box.querySelector('.d').value,p=box.querySelector('.p').value,r=box.querySelector('.r').value;if(r<=p)throw new Error('반납 시간은 수령 시간 뒤로 골라 주세요');b.disabled=true;await call({action:'change',phone:M.phone,code:M.code,id,date:d,pick:p,ret:r});}
    else if(b.dataset.cx){if(!confirm(`${dL(k.date)} 픽업을 취소할까요?\n카드 결제 ${won(k.amount)}이 취소돼요.`))return;b.disabled=true;await call({action:'cancel',phone:M.phone,code:M.code,id});}
-   else return;await mine();$('#mErr').textContent=b.dataset.cx?'취소했어요':'변경했어요'}catch(er){b.disabled=false;$('#mErr').textContent=er.message}};
+   else return;await mine();$('#mErr').style.color='#0a7a3f';$('#mErr').textContent=b.dataset.cx?'취소했어요':'변경했어요'}catch(er){b.disabled=false;$('#mErr').style.color='';$('#mErr').textContent=er.message}};
  $('#mGo').onclick=mine;
  try{const l=JSON.parse(localStorage.getItem('skp_last')||'null');if(l&&!$('#mPhone').value){$('#mPhone').value=fmtPh(l.phone);$('#mCode').value=l.code}}catch(e){}
  all();
