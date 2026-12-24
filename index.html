@@ -2254,12 +2254,17 @@ html body .sk .hn6-photo{mix-blend-mode:normal!important}
 <style>
   #pkb-host:not(:empty){min-height:720px}
   #pkb-host:has(>p) a{color:#8e134a;text-decoration:underline;font-weight:bold}
-  </style></head><body><div class="sk" role="main"><header class="ph"><div class="ph-in"><a href="#top" class="ph-logo"><img fetchpriority="low" width="1000" height="1000" src="/media/penguin-100.webp" alt="세이프키즈 로고"><span><b>SAFE KIDZ</b><small>곤지암 어린이렌탈샵</small></span></a>
+  </style><style>
+@media screen {
+ .sk>:is(#lookbook,#colors,#new,#items,#schools,#instagram,#price,#location).pz{background-image:none!important}
+}
+</style></head><body><div class="sk" role="main"><header class="ph"><div class="ph-in"><a href="#top" class="ph-logo"><img fetchpriority="low" width="1000" height="1000" src="/media/penguin-100.webp" alt="세이프키즈 로고"><span><b>SAFE KIDZ</b><small>곤지암 어린이렌탈샵</small></span></a>
 <nav class="ph-nav" aria-label="주요 메뉴"><a href="#reviews">리뷰</a><a href="#lookbook">스키복</a><a href="#perks"><span class="pc">장비 </span>픽업</a><a href="#schools"><span class="pc">입점 </span>스키스쿨</a><a href="#price">가격</a><a href="#location">위치</a><a href="#faq">FAQ</a></nav><a class="ph-cta" href="#pickup">픽업 예약</a></div></header>
 
 <script>(function(){var nav=document.querySelector('.ph-nav');if(!nav)return;var L=[].slice.call(nav.querySelectorAll('a')),S=[];var hd=document.querySelector('.ph');
 function upd(){if(!location.hash&& !scrollY && !nav.querySelector('.on') && !hd.classList.contains('ph-scd'))return;if(!nav.getClientRects().length){if(hd)hd.classList.toggle('ph-scd',scrollY>40);return}if(!S[0])S=L.map(function(a){return document.querySelector(a.getAttribute('href'))});var y=innerHeight*0.35,cur=-1;S.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=y)cur=i});L.forEach(function(a,i){var on=i===cur;if(on&&!a.classList.contains('on')&&nav.scrollWidth>nav.clientWidth){nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2,behavior:'instant'})}a.classList.toggle('on',on)});if(hd)hd.classList.toggle('ph-scd',scrollY>40)}
-var tq=0;addEventListener('scroll',function(){if(!tq){tq=1;requestAnimationFrame(function(){tq=0;upd()})}},{passive:true});addEventListener('pageshow',()=>{if(location.hash)upd()});addEventListener('resize',upd)})();</script>
+var tq=0;addEventListener('scroll',function(){if(!tq){tq=1;requestAnimationFrame(function(){tq=0;upd()})}},{passive:true});addEventListener('pageshow',()=>{if(location.hash)upd()});
+addEventListener('resize',()=>{if(hd.classList.contains('ph-scd')||location.hash)upd()})})();</script>
 <section id="top" class="hn6">
 <div class="hn6-sky" aria-hidden="true"><picture style="display:contents"><source type="image/avif" srcset="/media/dawn-640.avif 640w, /media/dawn-1200.avif 1200w" sizes="(max-width:760px) 76vw, 100vw"><img fetchpriority="high" decoding="sync" class="hn6-photo" src="cv/hero_sky.webp" alt=""></picture><i class="sp" style="left:58%;top:46%;--d:1.4s;--s:14px"></i><i class="sp" style="left:50%;top:44%;--d:0.7s;--s:10px"></i><i class="sp" style="left:93%;top:37%;--d:0.2s;--s:12px"></i><i class="sp" style="left:71%;top:69%;--d:2.6s;--s:14px"></i><i class="sp" style="left:40%;top:15%;--d:0.4s;--s:14px"></i><i class="sp" style="left:25%;top:49%;--d:0.5s;--s:14px"></i><i class="sp" style="left:57%;top:11%;--d:2.9s;--s:8px"></i><i class="sp" style="left:75%;top:46%;--d:1.0s;--s:12px"></i><i class="sp" style="left:80%;top:69%;--d:1.7s;--s:14px"></i><i class="sp" style="left:12%;top:17%;--d:2.8s;--s:14px"></i><i class="sp" style="left:93%;top:14%;--d:0.2s;--s:12px"></i><i class="sp" style="left:86%;top:63%;--d:0.9s;--s:14px"></i><i class="sp" style="left:89%;top:50%;--d:0.1s;--s:14px"></i><i class="sp" style="left:49%;top:27%;--d:1.8s;--s:14px"></i><i class="sp" style="left:11%;top:33%;--d:2.3s;--s:10px"></i><i class="sp" style="left:35%;top:56%;--d:1.2s;--s:14px"></i></div>
 <img fetchpriority="low" class="dd" src="/media/heart-104.webp" alt="" aria-hidden="true" style="right:18%;top:17%;width:58px"><img fetchpriority="low" class="dd" src="/media/flower-112.webp" alt="" aria-hidden="true" style="left:19%;top:42%;width:60px">
@@ -2293,7 +2298,28 @@ w.addEventListener('touchstart',function(){w.classList.add('hold')},{passive:tru
 <section id="items" class="ls pz ls-lovely"><h2 class="lt-img"><img width="1361" height="247" loading="lazy" decoding="async" src="lw/t_lovely_c.webp" alt="LOVELY ITEMS"></h2>
 <p class="cs-sub">헬멧·고글·장갑·워머까지 아이 사이즈로 준비했어요</p><div class="ib"><div class="ib-pin"><div class="ib-st"><figure class="ib-s on"><img src="cv/lv3_helmet.webp" alt="세이프키즈 어린이 헬멧 모음" loading="lazy" width="1600" height="1200"><figcaption><small>hot</small><b>helmets</b><span>헬멧</span><em>아이 머리에 꼭 맞는 헬멧, 미러 고글까지</em></figcaption></figure><figure class="ib-s"><img src="cv/lv3_goggles.webp" alt="세이프키즈 어린이 고글 모음" loading="lazy" width="1600" height="1200"><figcaption><small>hot</small><b>goggles</b><span>고글</span><em>눈부신 설원에도 선명하게, 색깔별로 골라요</em></figcaption></figure><figure class="ib-s"><img src="cv/lv3_gloves.webp" alt="세이프키즈 어린이 장갑 모음" loading="lazy" width="1600" height="1200"><figcaption><small>hot</small><b>gloves</b><span>장갑</span><em>캐릭터 장갑부터 벙어리장갑까지</em></figcaption></figure><figure class="ib-s"><img src="cv/lv3_warmers.webp" alt="세이프키즈 어린이 모자·워머 모음" loading="lazy" width="1600" height="1200"><figcaption><small>hot</small><b>hats & warmers</b><span>모자·워머</span><em>곰돌이·토끼·판다 모자와 넥워머</em></figcaption></figure></div><ol class="ib-dots" aria-hidden="true"><li class=on><i></i>헬멧</li><li><i></i>고글</li><li><i></i>장갑</li><li><i></i>모자·워머</li></ol></div></div><script>(function(){var r=document.querySelector('.ib');if(!r)return;var S=[].slice.call(r.querySelectorAll('.ib-s')),D=[].slice.call(r.querySelectorAll('.ib-dots li')),cur=-1,tk=false;
 function upd(){tk=false;if(!scrollY&&!location.hash&&cur<=0)return;var rc=r.getBoundingClientRect();if(rc.top>innerHeight&&cur===-1){cur=0;S[0]?.classList.add('on');D[0]?.classList.add('on');return}if((rc.top>innerHeight&&cur===0)||(rc.bottom<0&&cur===S.length-1))return;var pin=r.querySelector('.ib-pin').offsetHeight,span=rc.height-pin,p=span>0?Math.min(.999,Math.max(0,-rc.top/span)):0,n=Math.floor(p*S.length);if(n===cur)return;cur=n;S.forEach(function(x,i){x.classList.toggle('on',i===n)});D.forEach(function(x,i){x.classList.toggle('on',i===n)})}
-addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);if(location.hash)requestAnimationFrame(upd)})();</script></section>
+
+let watching=false,frameId=0;
+function scheduleFrame(){
+ if(watching&&!frameId)frameId=requestAnimationFrame(()=>{frameId=0;upd()})
+}
+function watch(enabled){
+ if(enabled===watching)return;
+ watching=enabled;
+ if(enabled){
+  addEventListener('scroll',scheduleFrame,{passive:true});
+  addEventListener('resize',scheduleFrame);
+  scheduleFrame();
+ }else{
+  removeEventListener('scroll',scheduleFrame);
+  removeEventListener('resize',scheduleFrame);
+ }
+}
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(([entry])=>watch(entry.isIntersecting),{rootMargin:'350px'});
+ observer.observe(r);
+}else watch(true);
+})();</script></section>
 <section id="new" class="ls pz ls-grid-pk nw2"><h2 class="lt-img sm"><img width="1365" height="214" loading="lazy" decoding="async" src="lw/t_new_c.webp" alt="NEW ARRIVALS!"></h2>
 <p class="na-k">아토믹 · 엘란 · 뵐클 · 살로몬 <b>프리미엄 장비</b></p><p class="pr-tabs"><span>Ski</span><span>Board</span><span>Boots</span></p>
 <div class="nw-strip"><div class="nw-track"><figure class="nw"><div class="nw-i"><img src="cut/ski1.webp" alt="ATOMIC 아토믹 REDSTER J2 주니어스키" loading="lazy"></div><figcaption><b>ATOMIC</b>아토믹 REDSTER J2 주니어스키</figcaption></figure><figure class="nw"><span class="nw-new">NEW</span><div class="nw-i"><img src="cut/ski2.webp" alt="ELAN 엘란 JR JETT SHIFT 주니어스키" loading="lazy"></div><figcaption><b>ELAN</b>엘란 JR JETT SHIFT 주니어스키</figcaption></figure><figure class="nw"><span class="nw-new">NEW</span><div class="nw-i"><img src="cut/ski3.webp" alt="VÖLKL 뵐클 Peregrine Jr 주니어스키" loading="lazy"></div><figcaption><b>VÖLKL</b>뵐클 Peregrine Jr 주니어스키</figcaption></figure><figure class="nw"><span class="nw-new">NEW</span><div class="nw-i"><img src="cut/boot1.webp" alt="ATOMIC 아토믹 HAWX KIDS 4 스키부츠" loading="lazy"></div><figcaption><b>ATOMIC</b>아토믹 HAWX KIDS 4 스키부츠</figcaption></figure><figure class="nw"><div class="nw-i"><img src="cut/c36.webp" alt="SALOMON 살로몬 보드 데크" loading="lazy"></div><figcaption><b>SALOMON</b>살로몬 보드 데크</figcaption></figure><figure class="nw"><div class="nw-i"><img src="cut/c37.webp" alt="ATOMIC 아토믹 REDSTER 스키부츠" loading="lazy"></div><figcaption><b>ATOMIC</b>아토믹 REDSTER 스키부츠</figcaption></figure><figure class="nw"><div class="nw-i"><img src="cut/ski1.webp" alt="ATOMIC 아토믹 REDSTER J2 주니어스키" loading="lazy"></div><figcaption><b>ATOMIC</b>아토믹 REDSTER J2 주니어스키</figcaption></figure><figure class="nw"><span class="nw-new">NEW</span><div class="nw-i"><img src="cut/ski2.webp" alt="ELAN 엘란 JR JETT SHIFT 주니어스키" loading="lazy"></div><figcaption><b>ELAN</b>엘란 JR JETT SHIFT 주니어스키</figcaption></figure><figure class="nw"><span class="nw-new">NEW</span><div class="nw-i"><img src="cut/ski3.webp" alt="VÖLKL 뵐클 Peregrine Jr 주니어스키" loading="lazy"></div><figcaption><b>VÖLKL</b>뵐클 Peregrine Jr 주니어스키</figcaption></figure><figure class="nw"><span class="nw-new">NEW</span><div class="nw-i"><img src="cut/boot1.webp" alt="ATOMIC 아토믹 HAWX KIDS 4 스키부츠" loading="lazy"></div><figcaption><b>ATOMIC</b>아토믹 HAWX KIDS 4 스키부츠</figcaption></figure><figure class="nw"><div class="nw-i"><img src="cut/c36.webp" alt="SALOMON 살로몬 보드 데크" loading="lazy"></div><figcaption><b>SALOMON</b>살로몬 보드 데크</figcaption></figure><figure class="nw"><div class="nw-i"><img src="cut/c37.webp" alt="ATOMIC 아토믹 REDSTER 스키부츠" loading="lazy"></div><figcaption><b>ATOMIC</b>아토믹 REDSTER 스키부츠</figcaption></figure><figure class="nw"><div class="nw-i"><img src="cut/ski1.webp" alt="ATOMIC 아토믹 REDSTER J2 주니어스키" loading="lazy"></div><figcaption><b>ATOMIC</b>아토믹 REDSTER J2 주니어스키</figcaption></figure><figure class="nw"><span class="nw-new">NEW</span><div class="nw-i"><img src="cut/ski2.webp" alt="ELAN 엘란 JR JETT SHIFT 주니어스키" loading="lazy"></div><figcaption><b>ELAN</b>엘란 JR JETT SHIFT 주니어스키</figcaption></figure><figure class="nw"><span class="nw-new">NEW</span><div class="nw-i"><img src="cut/ski3.webp" alt="VÖLKL 뵐클 Peregrine Jr 주니어스키" loading="lazy"></div><figcaption><b>VÖLKL</b>뵐클 Peregrine Jr 주니어스키</figcaption></figure><figure class="nw"><span class="nw-new">NEW</span><div class="nw-i"><img src="cut/boot1.webp" alt="ATOMIC 아토믹 HAWX KIDS 4 스키부츠" loading="lazy"></div><figcaption><b>ATOMIC</b>아토믹 HAWX KIDS 4 스키부츠</figcaption></figure><figure class="nw"><div class="nw-i"><img src="cut/c36.webp" alt="SALOMON 살로몬 보드 데크" loading="lazy"></div><figcaption><b>SALOMON</b>살로몬 보드 데크</figcaption></figure><figure class="nw"><div class="nw-i"><img src="cut/c37.webp" alt="ATOMIC 아토믹 REDSTER 스키부츠" loading="lazy"></div><figcaption><b>ATOMIC</b>아토믹 REDSTER 스키부츠</figcaption></figure><figure class="nw"><div class="nw-i"><img src="cut/ski1.webp" alt="ATOMIC 아토믹 REDSTER J2 주니어스키" loading="lazy"></div><figcaption><b>ATOMIC</b>아토믹 REDSTER J2 주니어스키</figcaption></figure><figure class="nw"><span class="nw-new">NEW</span><div class="nw-i"><img src="cut/ski2.webp" alt="ELAN 엘란 JR JETT SHIFT 주니어스키" loading="lazy"></div><figcaption><b>ELAN</b>엘란 JR JETT SHIFT 주니어스키</figcaption></figure><figure class="nw"><span class="nw-new">NEW</span><div class="nw-i"><img src="cut/ski3.webp" alt="VÖLKL 뵐클 Peregrine Jr 주니어스키" loading="lazy"></div><figcaption><b>VÖLKL</b>뵐클 Peregrine Jr 주니어스키</figcaption></figure><figure class="nw"><span class="nw-new">NEW</span><div class="nw-i"><img src="cut/boot1.webp" alt="ATOMIC 아토믹 HAWX KIDS 4 스키부츠" loading="lazy"></div><figcaption><b>ATOMIC</b>아토믹 HAWX KIDS 4 스키부츠</figcaption></figure><figure class="nw"><div class="nw-i"><img src="cut/c36.webp" alt="SALOMON 살로몬 보드 데크" loading="lazy"></div><figcaption><b>SALOMON</b>살로몬 보드 데크</figcaption></figure><figure class="nw"><div class="nw-i"><img src="cut/c37.webp" alt="ATOMIC 아토믹 REDSTER 스키부츠" loading="lazy"></div><figcaption><b>ATOMIC</b>아토믹 REDSTER 스키부츠</figcaption></figure></div></div><img loading="lazy" fetchpriority="low" decoding="async" class="dd" src="lw/heart.webp" alt="" aria-hidden="true" style="right:8%;top:80px;width:60px"></section>
@@ -2552,7 +2578,28 @@ var lastHeight=0,sizeObserver;
 function measure(){var height=ol.offsetHeight;if(height&&height!==lastHeight){lastHeight=height;w.style.setProperty('--sth',height+'px')}}
 if(window.ResizeObserver){
  sizeObserver=new ResizeObserver(es=>{const h=Math.round(es[0].borderBoxSize?.[0]?.blockSize||0);if(h&&h!==lastHeight){lastHeight=h;w.style.setProperty('--sth',h+'px')}});sizeObserver.observe(ol)}
-var tq=0;addEventListener('scroll',function(){if(!tq){tq=1;requestAnimationFrame(function(){tq=0;tick()})}},{passive:true});addEventListener('resize',tick);set(0);if(location.hash)requestAnimationFrame(tick)})();</script>
+set(0);
+let watching=false,frameId=0;
+function scheduleFrame(){
+ if(watching&&!frameId)frameId=requestAnimationFrame(()=>{frameId=0;tick()})
+}
+function watch(enabled){
+ if(enabled===watching)return;
+ watching=enabled;
+ if(enabled){
+  addEventListener('scroll',scheduleFrame,{passive:true});
+  addEventListener('resize',scheduleFrame);
+  scheduleFrame();
+ }else{
+  removeEventListener('scroll',scheduleFrame);
+  removeEventListener('resize',scheduleFrame);
+ }
+}
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(([entry])=>watch(entry.isIntersecting),{rootMargin:'350px'});
+ observer.observe(w);
+}else watch(true);
+})();</script>
 
 
 <script>(function(){var c=document.getElementById('criteria'),s=c&&c.querySelector('.cr-st');if(!s||!('IntersectionObserver' in window))return;window.__stampV2=1;var m=document.createElement('div');m.style.cssText='height:1px;width:1px;margin:0;pointer-events:none';s.parentNode.insertBefore(m,s);var armed=true;new IntersectionObserver(function(e){var x=e[0];if(x.isIntersecting&&armed){armed=false;s.classList.remove('slam');void s.offsetWidth;s.classList.add('slam');setTimeout(function(){c.classList.add('shk');setTimeout(function(){c.classList.remove('shk')},400)},250)}else if(!x.isIntersecting&&x.boundingClientRect.top>innerHeight*0.5){armed=true;s.classList.remove('slam')}},{rootMargin:'0px 0px -30% 0px'}).observe(m)})();</script>
