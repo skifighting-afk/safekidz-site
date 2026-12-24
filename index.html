@@ -22,9 +22,11 @@
 
 
 
+<link rel="preload" href="/media/korean-v1.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Noto Sans KR";font-style:normal;font-weight:400 900;font-display:swap;src:url("/media/korean-v1.woff2") format("woff2")}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="cv/hero_title6.webp" fetchpriority="high">
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Gaegu:wght@700&amp;family=Jua&amp;family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Gaegu:wght@700&amp;family=Jua&amp;family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap"></noscript>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Gaegu:wght@700&amp;family=Jua&amp;display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Gaegu:wght@700&amp;family=Jua&amp;display=swap"></noscript>
 <style>
 @media(max-width:820px){
 .mbar .m-tel svg{width:18px;height:18px;flex:none}
@@ -416,7 +418,7 @@ html body .sk .ph-nav a.on{background:#ff3d7f!important;color:#fff!important}}
 </style>
 <script>(function(){var nav=document.querySelector('.ph-nav');if(!nav)return;var L=[].slice.call(nav.querySelectorAll('a')),S=[];var hd=document.querySelector('.ph');
 function upd(){if(!nav.getClientRects().length){if(hd)hd.classList.toggle('ph-scd',scrollY>40);return}if(!S[0])S=L.map(function(a){return document.querySelector(a.getAttribute('href'))});var y=innerHeight*0.35,cur=-1;S.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=y)cur=i});L.forEach(function(a,i){var on=i===cur;if(on&&!a.classList.contains('on')&&nav.scrollWidth>nav.clientWidth){nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2,behavior:'instant'})}a.classList.toggle('on',on)});if(hd)hd.classList.toggle('ph-scd',scrollY>40)}
-var tq=0;addEventListener('scroll',function(){if(!tq){tq=1;requestAnimationFrame(function(){tq=0;upd()})}},{passive:true});addEventListener('load',upd);addEventListener('resize',upd);upd()})();</script>
+var tq=0;addEventListener('scroll',function(){if(!tq){tq=1;requestAnimationFrame(function(){tq=0;upd()})}},{passive:true});addEventListener('load',upd);addEventListener('resize',upd);addEventListener('DOMContentLoaded',upd,{once:true})})();</script>
 <section id="top" class="hn6">
 <div class="hn6-sky" aria-hidden="true"><img fetchpriority="high" decoding="sync" class="hn6-photo" src="cv/hero_sky.webp" alt=""><i class="sp" style="left:58%;top:46%;--d:1.4s;--s:14px"></i><i class="sp" style="left:50%;top:44%;--d:0.7s;--s:10px"></i><i class="sp" style="left:93%;top:37%;--d:0.2s;--s:12px"></i><i class="sp" style="left:71%;top:69%;--d:2.6s;--s:14px"></i><i class="sp" style="left:40%;top:15%;--d:0.4s;--s:14px"></i><i class="sp" style="left:25%;top:49%;--d:0.5s;--s:14px"></i><i class="sp" style="left:57%;top:11%;--d:2.9s;--s:8px"></i><i class="sp" style="left:75%;top:46%;--d:1.0s;--s:12px"></i><i class="sp" style="left:80%;top:69%;--d:1.7s;--s:14px"></i><i class="sp" style="left:12%;top:17%;--d:2.8s;--s:14px"></i><i class="sp" style="left:93%;top:14%;--d:0.2s;--s:12px"></i><i class="sp" style="left:86%;top:63%;--d:0.9s;--s:14px"></i><i class="sp" style="left:89%;top:50%;--d:0.1s;--s:14px"></i><i class="sp" style="left:49%;top:27%;--d:1.8s;--s:14px"></i><i class="sp" style="left:11%;top:33%;--d:2.3s;--s:10px"></i><i class="sp" style="left:35%;top:56%;--d:1.2s;--s:14px"></i></div>
 <img fetchpriority="low" class="dd" src="lw/heart.webp" alt="" aria-hidden="true" style="right:18%;top:17%;width:58px"><img fetchpriority="low" class="dd" src="lw/flower.webp" alt="" aria-hidden="true" style="left:19%;top:42%;width:60px">
