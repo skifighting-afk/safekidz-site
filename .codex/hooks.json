@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const fs=require('node:fs'),p=require('node:path'),git=(...a)=>require('node:child_process').execFileSync('git',['--no-optional-locks','-c','core.fsmonitor=false',...a],{encoding:'utf8',timeout:3500,windowsHide:true,stdio:['ignore','pipe','ignore'],env:{...process.env,GIT_NO_LAZY_FETCH:'1',GIT_ALLOW_PROTOCOL:'',GIT_TERMINAL_PROMPT:'0'}}).trim();let result={};try{const input=JSON.parse(fs.readFileSync(0,'utf8')),url=git('remote','get-url','--all','origin');if(['https://github.com/','git@github.com:','ssh://git@github.com/'].some(a=>['','.git','/','.git/'].some(b=>url===a+'skifighting-afk/safekidz-site'+b))&&git('remote','get-url','--push','--all','origin')===url&&p.isAbsolute(input.cwd)&&fs.realpathSync(input.cwd)===fs.realpathSync(process.cwd())){const dir=fs.realpathSync(git('rev-parse','--show-toplevel')),file=p.join(dir,'.safety','ai-hooks.cjs');if(fs.realpathSync(file)===file)result=require(file).run(input,git)}}catch{}process.stdout.write(JSON.stringify(result))\"",
+            "timeout": 40
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const fs=require('node:fs'),p=require('node:path'),git=(...a)=>require('node:child_process').execFileSync('git',['--no-optional-locks','-c','core.fsmonitor=false',...a],{encoding:'utf8',timeout:3500,windowsHide:true,stdio:['ignore','pipe','ignore'],env:{...process.env,GIT_NO_LAZY_FETCH:'1',GIT_ALLOW_PROTOCOL:'',GIT_TERMINAL_PROMPT:'0'}}).trim();let result={};try{const input=JSON.parse(fs.readFileSync(0,'utf8')),url=git('remote','get-url','--all','origin');if(['https://github.com/','git@github.com:','ssh://git@github.com/'].some(a=>['','.git','/','.git/'].some(b=>url===a+'skifighting-afk/safekidz-site'+b))&&git('remote','get-url','--push','--all','origin')===url&&p.isAbsolute(input.cwd)&&fs.realpathSync(input.cwd)===fs.realpathSync(process.cwd())){const dir=fs.realpathSync(git('rev-parse','--show-toplevel')),file=p.join(dir,'.safety','ai-hooks.cjs');if(fs.realpathSync(file)===file)result=require(file).run(input,git)}}catch{}process.stdout.write(JSON.stringify(result))\"",
+            "timeout": 40
+          }
+        ]
+      }
+    ]
+  }
+}

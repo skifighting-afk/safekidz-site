@@ -16,3 +16,5 @@ test('a damaged release must stop',t=>{
    assert.equal(check(dir),false)
  }
 })
+
+require('./ai-hooks.test.cjs');
