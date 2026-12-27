@@ -58,7 +58,7 @@ main{max-width:640px;margin:0 auto;padding:16px 16px 140px}
 .pick{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
 .pick h3{font:900 16px/1.3 var(--sans);margin-bottom:10px}
 .lbl{font:800 13px/1 var(--sans);color:var(--sub);margin:12px 0 8px}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.grid4{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .opt{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:10px 2px;text-align:center;cursor:pointer}
 .opt b{display:block;font:900 16px/1.2 var(--sans)}.opt small{display:block;font-size:11px;color:var(--sub);margin-top:2px}
 .opt[aria-pressed=true]{border-color:var(--pink);background:var(--pink-s)}.opt[aria-pressed=true] b{color:var(--pink-d)}
@@ -106,7 +106,7 @@ label.f{display:block;font-weight:800;font-size:13px;color:var(--sub);margin:14p
 @media(min-width:700px){.cal{gap:8px}.cal button{aspect-ratio:auto;height:68px;font-size:20px}.months button{padding:14px 0;font-size:18px}}
 .cal .ld{grid-column:1/-1;padding:40px 0;color:var(--sub);font-weight:700}
 @media(max-width:699px){.card{padding:14px 12px}.cal{gap:4px;min-height:0}.cal button{aspect-ratio:auto;height:46px;min-width:0;min-height:0;font-size:16px}.months{gap:4px}}
-@media(max-width:380px){.grid4{grid-template-columns:1fr 1fr}.intro h1{font-size:21px}}
+@media(max-width:380px){.grid4{grid-template-columns:1fr 1fr}.grid4 .opt:last-child:nth-child(odd){grid-column:1/-1}.intro h1{font-size:21px}}
 </style>
 <style>.crumb,.meet{font-size:14px;line-height:1.7;color:#5c4054;margin-bottom:15px;word-break:keep-all}.meet{background:white;padding:13px 16px;border-radius:16px}.meet a,.crumb a,.meet summary{color:#93124b;text-decoration:underline;text-underline-offset:3px;font-weight:700}.meet summary{cursor:pointer;padding:8px 0 0}.meet p{margin-top:10px}</style><script defer src="/journey.js"></script>
 </head>
@@ -122,7 +122,7 @@ label.f{display:block;font-weight:800;font-size:13px;color:var(--sub);margin:14p
  <div class="meet"><div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #eddee5"><strong>첫 이용 때는 렌탈샵에 꼭 들러 주세요.</strong><br>아이마다 발 모양이 달라요. 픽업 전에 부츠를 직접 신어 보고 잘 맞는지 확인해 주세요. <a href="/#location">매장 위치 보기</a></div><strong>곤지암 스키디하우스 앞 광장</strong>에서 장비를 받고 같은 곳에 반납해요. 한 회차에 2대면 20,000원이에요.
  <details><summary>예약 대상과 수령·반납 시간 보기</summary>
  <p>입점 스키스쿨 수강생의 장비를 전달하고 회수해요. 스키복은 <a href="/kids-rental/">매장에서 피팅</a>해 주세요. <a href="/ski-schools/">다니는 스쿨</a>이 예약 목록에 없으면 <a href="tel:01039912636">010-3991-2636</a>으로 먼저 문의해 주세요.</p>
- <p>수령　08:20 · 10:30 · 13:20 · 15:30<br>반납　11:00 · 13:10 · 16:00 · 18:10</p>
+ <p>수령　08:20 · 10:30 · 13:20 · 15:30 · 18:20<br>반납　11:00 · 13:10 · 16:00 · 18:10 · 21:00</p>
  <p>아래 달력에서 예약 가능한 시간을 확인하세요. 수령 시각부터 최대 30분간 기다려요. 변경·취소는 이용일 2일 전까지 ‘내 예약’에서 할 수 있어요. <a href="/#rental-policy">취소·환불 안내</a></p></details></div>
  <div class="card"><div class="months" id="months"></div><div class="cal" id="cal"></div>
   <div class="pick" id="pick" hidden><h3 id="pdate"></h3>
@@ -168,7 +168,7 @@ label.f{display:block;font-weight:800;font-size:13px;color:var(--sub);margin:14p
  const WD='일월화수목금토',dL=d=>{const t=new Date(d+'T12:00:00');return `${t.getMonth()+1}월 ${t.getDate()}일 (${WD[t.getDay()]})`},won=n=>Number(n).toLocaleString('ko-KR')+'원';
  const plus=(hm,m)=>{const [h,mm]=hm.split(':').map(Number),t=h*60+mm+m;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
  const S={step:1,month:'',date:'',pick:'',ret:'',rounds:[],school:qs.get('school')||'',n:1,pole:null};const qty=()=>S.rounds.reduce((a,r)=>a+(+r.n||1),0);const T0=new Date(Date.now()+9*36e5).toISOString(),Y=+T0.slice(0,4),SY=+T0.slice(5,7)>=4?Y:Y-1,TD=T0.slice(0,10);
- let C={today:TD,nowHM:T0.slice(11,16),from:TD>SY+'-12-01'?TD:SY+'-12-01',to:(SY+1)+'-03-08',pick:['08:20','10:30','13:20','15:30'],ret:['11:00','13:10','16:00','18:10'],wait:30,place:'곤지암 스키디하우스 앞 광장',price:10000,tel:'010-3991-2636',closed:[],full:[],schools:['아랑스키스쿨','라온스키스쿨','스키즈스키스쿨','이지스키스쿨','리틀메가스키스쿨'],fallback:1};
+ let C={today:TD,nowHM:T0.slice(11,16),from:TD>SY+'-12-01'?TD:SY+'-12-01',to:(SY+1)+'-03-08',pick:['08:20','10:30','13:20','15:30','18:20'],ret:['11:00','13:10','16:00','18:10','21:00'],wait:30,place:'곤지암 스키디하우스 앞 광장',price:10000,tel:'010-3991-2636',closed:[],full:[],schools:['아랑스키스쿨','라온스키스쿨','스키즈스키스쿨','이지스키스쿨','리틀메가스키스쿨'],fallback:1};
  try{const d=JSON.parse(sessionStorage.getItem('skp_draft')||'null');if(d&&!qs.get('paymentKey'))Object.assign(S,d,{step:1})}catch(e){}
  const save=()=>{try{sessionStorage.setItem('skp_draft',JSON.stringify({rounds:S.rounds,school:S.school,n:S.n,pole:S.pole,name:$('#name').value,phone:$('#phone').value,memo:$('#memo').value}))}catch(e){}};
  if(qs.get('phone'))$('#phone').value=$('#mPhone').value=fmtPh(qs.get('phone'));
