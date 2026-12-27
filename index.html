@@ -145,7 +145,7 @@ const run=()=>{s.classList.add('on');s.querySelectorAll('[data-count]').forEach(
 if(!('IntersectionObserver' in window)){run();return}
 const io=new IntersectionObserver((entries,observer)=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();run()}},{rootMargin:'0px 0px -15%'});io.observe(s)})()</script>
 </section>
-<section class="ls pz">
+<section class="ls pz" style="padding-block:44px!important">
 
 
 
