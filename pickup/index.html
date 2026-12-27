@@ -79,6 +79,7 @@ label.f{display:block;font-weight:800;font-size:13px;color:var(--sub);margin:14p
 .step{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;width:max-content;background:#fff}
 .step button{border:0;background:#fff;width:48px;height:46px;font-size:22px;font-weight:700;cursor:pointer;color:var(--pink)}
 .step output{min-width:64px;text-align:center;font:900 19px/1 var(--sans)}
+.pb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pb .opt{min-height:50px;font:900 16px/1.2 var(--sans)}.pb .opt[aria-pressed=true]{color:var(--pink-d)}.pc{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;font:800 14px/1 var(--sans);color:var(--sub)}.pc span{white-space:nowrap}.pc output{color:var(--ink)}.rp{grid-column:2/-1;margin-top:-2px}.rp .lbl{margin:2px 0 6px}.rp .pb .opt{min-height:42px;font-size:14px}.rp .step button{width:40px;height:36px;font-size:19px}.rp .step output{min-width:52px;font-size:16px}.step button:disabled{color:#d8cfdc;cursor:default}
 .sum div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.sum div:last-child{border:0}.sum span{color:var(--sub)}.sum b{text-align:right}
 .total{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;margin-top:4px;border-top:2px solid var(--ink)}.total b{font:900 22px/1 var(--sans);color:var(--pink-d)}
 .notes{display:grid;gap:10px;margin-top:6px}
@@ -128,6 +129,7 @@ label.f{display:block;font-weight:800;font-size:13px;color:var(--sub);margin:14p
    <p class="lbl">장비 받는 시간 <span class="hint">· 이 시간부터 30분 기다려요</span></p><div class="grid4" id="picks"></div>
    <p class="lbl">장비 반납 시간</p><div class="grid4" id="rets"></div>
    <p class="lbl">픽업 장비 대수 <span class="hint">· 한 사람 장비 = 1대 · 다음 회차에도 같은 대수로 담겨요</span></p><div class="stepper"><div class="step"><button type="button" id="minus" aria-label="줄이기">−</button><output id="cnt">1대</output><button type="button" id="plus" aria-label="늘리기">+</button></div><b id="rprice">10,000원</b></div>
+   <div id="polew" hidden><p class="lbl">폴대 <span class="hint">· 무료 · 첫 강습이나 보드는 필요 없어요</span></p><div id="pole"></div></div>
    <button class="add" id="add" disabled>이 회차 담기</button></div></div>
  <div class="card"><h2>선택한 회차</h2><p class="hint">회차마다 장비 대수를 따로 바꿀 수 있어요</p><div class="rounds" id="rounds" style="margin-top:10px"></div></div>
 </section>
@@ -165,10 +167,10 @@ label.f{display:block;font-weight:800;font-size:13px;color:var(--sub);margin:14p
  const fmtPh=v=>String(v).replace(/\D/g,'').slice(0,11).replace(/^(\d{3})(\d{1,4})?(\d{1,4})?$/,(m,a,b,c)=>[a,b,c].filter(Boolean).join('-'));
  const WD='일월화수목금토',dL=d=>{const t=new Date(d+'T12:00:00');return `${t.getMonth()+1}월 ${t.getDate()}일 (${WD[t.getDay()]})`},won=n=>Number(n).toLocaleString('ko-KR')+'원';
  const plus=(hm,m)=>{const [h,mm]=hm.split(':').map(Number),t=h*60+mm+m;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
- const S={step:1,month:'',date:'',pick:'',ret:'',rounds:[],school:qs.get('school')||'',n:1};const qty=()=>S.rounds.reduce((a,r)=>a+(+r.n||1),0);const T0=new Date(Date.now()+9*36e5).toISOString(),Y=+T0.slice(0,4),SY=+T0.slice(5,7)>=4?Y:Y-1,TD=T0.slice(0,10);
+ const S={step:1,month:'',date:'',pick:'',ret:'',rounds:[],school:qs.get('school')||'',n:1,pole:null};const qty=()=>S.rounds.reduce((a,r)=>a+(+r.n||1),0);const T0=new Date(Date.now()+9*36e5).toISOString(),Y=+T0.slice(0,4),SY=+T0.slice(5,7)>=4?Y:Y-1,TD=T0.slice(0,10);
  let C={today:TD,nowHM:T0.slice(11,16),from:TD>SY+'-12-01'?TD:SY+'-12-01',to:(SY+1)+'-03-08',pick:['08:20','10:30','13:20','15:30'],ret:['11:00','13:10','16:00','18:10'],wait:30,place:'곤지암 스키디하우스 앞 광장',price:10000,tel:'010-3991-2636',closed:[],full:[],schools:['아랑스키스쿨','라온스키스쿨','스키즈스키스쿨','이지스키스쿨','리틀메가스키스쿨'],fallback:1};
  try{const d=JSON.parse(sessionStorage.getItem('skp_draft')||'null');if(d&&!qs.get('paymentKey'))Object.assign(S,d,{step:1})}catch(e){}
- const save=()=>{try{sessionStorage.setItem('skp_draft',JSON.stringify({rounds:S.rounds,school:S.school,n:S.n,name:$('#name').value,phone:$('#phone').value,memo:$('#memo').value}))}catch(e){}};
+ const save=()=>{try{sessionStorage.setItem('skp_draft',JSON.stringify({rounds:S.rounds,school:S.school,n:S.n,pole:S.pole,name:$('#name').value,phone:$('#phone').value,memo:$('#memo').value}))}catch(e){}};
  if(qs.get('phone'))$('#phone').value=$('#mPhone').value=fmtPh(qs.get('phone'));
  const ok2=()=>$('#name').value.trim()&&/^01\d{8,9}$/.test($('#phone').value.replace(/\D/g,''))&&C.schools.includes(S.school);
  function months(){const out=[];let d=new Date(C.from.slice(0,7)+'-01T12:00:00');const end=C.to.slice(0,7);while(true){const k=d.toISOString().slice(0,7);out.push(k);if(k>=end||out.length>6)break;d.setMonth(d.getMonth()+1)}return out}
@@ -179,14 +181,17 @@ label.f{display:block;font-weight:800;font-size:13px;color:var(--sub);margin:14p
   for(let i=1;i<=days;i++){const d=S.month+'-'+String(i).padStart(2,'0'),wd=(f.getDay()+i-1)%7,off=d<C.from||d>C.to||C.closed.includes(d)||(d===C.today&&C.pick.every(p=>p<=C.nowHM));
    h+=`<button type="button" data-d="${d}" class="${wd===0?'sun':wd===6?'sat':''} ${S.date===d?'sel':''} ${cnt[d]?'has':''}" data-n="${cnt[d]||''}" ${off?'disabled':''}>${i}</button>`}
   $('#cal').innerHTML=h}
+  /* 12/27 대표: 폴대(무료) — 버튼 둘 · 장비 2대부터 개수 · 서버가 받을 수 있을 때만(cfg.pole) · 안 고르면 담기 전에 한 번 고르게 */
+ const poleN=(p,o,n)=>p==null?null:p>0&&p>=o?n:Math.min(p,n),poleT=r=>r.pole==null?'':` · 폴대 ${r.pole?r.pole+'개':'없음'}`;
+ const poleH=(p,n,k)=>`<div class="pb"><button type="button" class="opt" data-pole="${k}" data-p="${p>0?p:n}" aria-pressed="${p>0}">필요해요</button><button type="button" class="opt" data-pole="${k}" data-p="0" aria-pressed="${p===0}">필요 없어요</button></div>${p>0&&n>1?`<div class="pc"><span>폴대 개수</span><div class="step"><button type="button" data-pole="${k}" data-p="${p-1}" aria-label="폴대 줄이기" ${p<=1?'disabled':''}>−</button><output>${p}개</output><button type="button" data-pole="${k}" data-p="${p+1}" aria-label="폴대 늘리기" ${p>=n?'disabled':''}>+</button></div></div>`:''}`;
  function pickPanel(){$('#pick').hidden=!S.date;if(!S.date)return;$('#pdate').textContent=dL(S.date);const full=new Set(C.full),taken=new Set(S.rounds.filter(r=>r.date===S.date).map(r=>r.pick));
   $('#picks').innerHTML=C.pick.map(h=>{const dis=full.has(S.date+'|'+h)||taken.has(h)||(S.date===C.today&&h<=C.nowHM);return `<button type="button" class="opt" data-v="${h}" aria-pressed="${S.pick===h}" ${dis?'disabled':''}><b>${h}</b><small>${full.has(S.date+'|'+h)?'마감':taken.has(h)?'담음':'~ '+plus(h,C.wait)}</small></button>`}).join('');
   $('#rets').innerHTML=C.ret.map(h=>`<button type="button" class="opt" data-v="${h}" aria-pressed="${S.ret===h}" ${!S.pick||h<=S.pick?'disabled':''}><b>${h}</b><small>~ ${plus(h,C.wait)}</small></button>`).join('');
-  $('#add').disabled=!(S.pick&&S.ret);$('#cnt').textContent=S.n+'대';$('#rprice').textContent=won(C.price*S.n)}
- function rounds(){$('#rounds').innerHTML=S.rounds.length?S.rounds.map((r,i)=>`<div class="rd"><i>${i+1}회차</i><div><b>${dL(r.date)}</b><span>${r.pick} 수령 → ${r.ret} 반납</span></div><button type="button" data-del="${i}">빼기</button><div class="rq"><div class="step"><button type="button" data-dn="${i}" aria-label="${i+1}회차 장비 줄이기" ${(r.n||1)<=1?'disabled':''}>−</button><output>${r.n||1}대</output><button type="button" data-up="${i}" aria-label="${i+1}회차 장비 늘리기" ${(r.n||1)>=20?'disabled':''}>+</button></div><em>${won(C.price*(r.n||1))}</em></div></div>`).join(''):'<p class="empty">달력에서 날짜를 누르고 시간을 골라 담아 주세요</p>'}
- function sum3(){$('#sum3').innerHTML=S.rounds.map((r,i)=>`<div><span>${i+1}회차</span><b>${dL(r.date)} · ${r.pick} 수령 → ${r.ret} 반납<br>장비 ${r.n||1}대 · ${won(C.price*(r.n||1))}</b></div>`).join('')+[['예약자',$('#name').value.trim()],['휴대폰',$('#phone').value],['스키스쿨',S.school],...($('#memo').value.trim()?[['요청 사항',$('#memo').value.trim()]]:[])].map(([a,v])=>`<div><span>${a}</span><b>${esc(v)}</b></div>`).join('');$('#tot3').textContent=won(C.price*qty())}
+  $('#polew').hidden=!C.pole;$('#pole').innerHTML=poleH(S.pole,S.n,'new');$('#add').disabled=!(S.pick&&S.ret&&(!C.pole||S.pole!=null));$('#add').textContent=S.pick&&S.ret&&C.pole&&S.pole==null?'폴대를 골라 주세요':'이 회차 담기';$('#cnt').textContent=S.n+'대';$('#rprice').textContent=won(C.price*S.n)}
+ function rounds(){$('#rounds').innerHTML=S.rounds.length?S.rounds.map((r,i)=>`<div class="rd"><i>${i+1}회차</i><div><b>${dL(r.date)}</b><span>${r.pick} 수령 → ${r.ret} 반납</span></div><button type="button" data-del="${i}">빼기</button><div class="rq"><div class="step"><button type="button" data-dn="${i}" aria-label="${i+1}회차 장비 줄이기" ${(r.n||1)<=1?'disabled':''}>−</button><output>${r.n||1}대</output><button type="button" data-up="${i}" aria-label="${i+1}회차 장비 늘리기" ${(r.n||1)>=20?'disabled':''}>+</button></div><em>${won(C.price*(r.n||1))}</em></div>${C.pole?`<div class="rp"><p class="lbl">폴대 <span class="hint">· 무료</span></p>${poleH(r.pole,r.n||1,i)}</div>`:''}</div>`).join(''):'<p class="empty">달력에서 날짜를 누르고 시간을 골라 담아 주세요</p>'}
+ function sum3(){$('#sum3').innerHTML=S.rounds.map((r,i)=>`<div><span>${i+1}회차</span><b>${dL(r.date)} · ${r.pick} 수령 → ${r.ret} 반납<br>장비 ${r.n||1}대${poleT(r)} · ${won(C.price*(r.n||1))}</b></div>`).join('')+[['예약자',$('#name').value.trim()],['휴대폰',$('#phone').value],['스키스쿨',S.school],...($('#memo').value.trim()?[['요청 사항',$('#memo').value.trim()]]:[])].map(([a,v])=>`<div><span>${a}</span><b>${esc(v)}</b></div>`).join('');$('#tot3').textContent=won(C.price*qty())}
  function bar(){const n=S.rounds.length,t=won(C?C.price*qty():0),nx=$('#next');$('#prev').hidden=S.step===1;
-  if(S.step===1){nx.disabled=!n;nx.innerHTML=n?`<small>${n}회차 · 장비 ${qty()}대 · ${t}</small>다음`:'회차를 담아 주세요'}
+  if(S.step===1){const pq=C.pole&&S.rounds.some(r=>r.pole==null);nx.disabled=!n||pq;nx.innerHTML=pq?'회차마다 폴대를 골라 주세요':n?`<small>${n}회차 · 장비 ${qty()}대 · ${t}</small>다음`:'회차를 담아 주세요'}
   else if(S.step===2){nx.disabled=!ok2();nx.innerHTML='다음'}
   else{nx.disabled=!$('#agree').checked;nx.innerHTML=`${t} 결제하기`}}
  function step(n){S.step=n;['#s1','#s2','#s3'].forEach((s,i)=>$(s).hidden=i+1!==n);$('#sd').hidden=true;$('#mine').hidden=true;$('#bar').hidden=false;$('#steps').hidden=false;
@@ -197,10 +202,11 @@ label.f{display:block;font-weight:800;font-size:13px;color:var(--sub);margin:14p
  $('#cal').onclick=e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;S.date=b.dataset.d;S.pick='';S.ret='';cal();pickPanel();$('#pick').scrollIntoView({behavior:'smooth',block:'nearest'})};
  $('#picks').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;S.pick=b.dataset.v;if(S.ret&&S.ret<=S.pick)S.ret='';pickPanel()};
  $('#rets').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;S.ret=b.dataset.v;pickPanel()};
- $('#add').onclick=()=>{S.rounds.push({date:S.date,pick:S.pick,ret:S.ret,n:S.n});S.rounds.sort((a,z)=>(a.date+a.pick).localeCompare(z.date+z.pick));S.pick='';S.ret='';save();all()};
- $('#rounds').onclick=e=>{const b=e.target.closest('[data-del],[data-up],[data-dn]');if(!b||b.disabled)return;if(b.dataset.del!=null)S.rounds.splice(+b.dataset.del,1);else{const r=S.rounds[+(b.dataset.up??b.dataset.dn)];r.n=Math.max(1,Math.min(20,(r.n||1)+(b.dataset.up!=null?1:-1)))}save();all()};
+ $('#add').onclick=()=>{S.rounds.push({date:S.date,pick:S.pick,ret:S.ret,n:S.n,...(C.pole?{pole:S.pole}:{})});S.rounds.sort((a,z)=>(a.date+a.pick).localeCompare(z.date+z.pick));S.pick='';S.ret='';save();all()};
+ $('#rounds').onclick=e=>{const b=e.target.closest('[data-del],[data-up],[data-dn],[data-pole]');if(!b||b.disabled)return;if(b.dataset.del!=null)S.rounds.splice(+b.dataset.del,1);else if(b.dataset.pole!=null)S.rounds[+b.dataset.pole].pole=+b.dataset.p;else{const r=S.rounds[+(b.dataset.up??b.dataset.dn)],o=r.n||1;r.n=Math.max(1,Math.min(20,o+(b.dataset.up!=null?1:-1)));if(r.pole!=null)r.pole=poleN(r.pole,o,r.n)}save();all()};
  $('#schools').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;S.school=b.dataset.v;paint2();save();bar()};
- $('#minus').onclick=()=>{S.n=Math.max(1,S.n-1);pickPanel()};$('#plus').onclick=()=>{S.n=Math.min(20,S.n+1);pickPanel()};
+ const setN=n=>{n=Math.max(1,Math.min(20,n));S.pole=poleN(S.pole,S.n,n);S.n=n;pickPanel()};$('#minus').onclick=()=>setN(S.n-1);$('#plus').onclick=()=>setN(S.n+1);
+ $('#pole').onclick=e=>{const b=e.target.closest('[data-pole]');if(!b||b.disabled)return;S.pole=+b.dataset.p;pickPanel()};
  ['#name','#memo'].forEach(s=>$(s).addEventListener('input',()=>{save();bar()}));$('#agree').addEventListener('change',bar);
  ['#phone','#mPhone'].forEach(s=>$(s).addEventListener('input',e=>{e.target.value=fmtPh(e.target.value);save();bar()}));
  $('#prev').onclick=()=>step(S.step-1);
@@ -213,7 +219,7 @@ label.f{display:block;font-weight:800;font-size:13px;color:var(--sub);margin:14p
  async function finish(){step(3);$('#bar').hidden=true;$('#s3').hidden=true;$('#steps').hidden=true;$('#sd').hidden=false;$('#dTitle').textContent='결제를 확인하는 중이에요…';
   try{const j=await call({action:'confirm',paymentKey:qs.get('paymentKey'),orderId:qs.get('orderId'),amount:+qs.get('amount')});
    $('#dTitle').innerHTML='예약이 완료됐어요'+(j.test?'<span class="tag">테스트 결제</span>':'');$('#dCode').textContent=j.code;
-   $('#dSum').innerHTML=j.slots.map((r,i)=>`<div><span>${i+1}회차</span><b>${dL(r.date)} · ${r.pick} 수령 → ${r.ret} 반납 · 장비 ${r.n||1}대</b></div>`).join('')+`<div><span>결제 금액</span><b>${won(j.amount)}</b></div><div><span>만나는 곳</span><b>${esc(C?.place||'')}</b></div>`;
+   $('#dSum').innerHTML=j.slots.map((r,i)=>`<div><span>${i+1}회차</span><b>${dL(r.date)} · ${r.pick} 수령 → ${r.ret} 반납 · 장비 ${r.n||1}대${poleT(r)}</b></div>`).join('')+`<div><span>결제 금액</span><b>${won(j.amount)}</b></div><div><span>만나는 곳</span><b>${esc(C?.place||'')}</b></div>`;
    if(j.receipt){$('#dRc').href=j.receipt;$('#dRc').hidden=false}
    try{localStorage.setItem('skp_last',JSON.stringify({phone:$('#phone').value,code:j.code}));sessionStorage.removeItem('skp_draft')}catch(e){}S.rounds=[];
    $('#mPhone').value=$('#phone').value;$('#mCode').value=j.code;history.replaceState(null,'',location.pathname)}
@@ -222,7 +228,7 @@ label.f{display:block;font-weight:800;font-size:13px;color:var(--sub);margin:14p
  function tab(t){document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));if(t==='mine'){['#s1','#s2','#s3','#sd'].forEach(s=>$(s).hidden=true);$('#mine').hidden=false;$('#bar').hidden=true;$('#steps').hidden=true}else{step(1);all()}}
  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
  let M=null;
- const bkH=k=>`<div class="bk" data-id="${esc(k.id)}"><span class="st">${esc(k.status==='결제완료'?'예약 완료':k.status)}</span><b>${dL(k.date)}</b><p>${k.pick} 수령 → ${k.ret} 반납 · ${esc(k.school)} · 장비 ${k.people}대</p>${k.can?`<div class="bka"><button type="button" data-mv="${esc(k.id)}">변경</button><button type="button" class="x" data-cx="${esc(k.id)}">취소</button></div>`:''}<div class="bke" hidden></div></div>`;
+ const bkH=k=>`<div class="bk" data-id="${esc(k.id)}"><span class="st">${esc(k.status==='결제완료'?'예약 완료':k.status)}</span><b>${dL(k.date)}</b><p>${k.pick} 수령 → ${k.ret} 반납 · ${esc(k.school)} · 장비 ${k.people}대${poleT(k)}</p>${k.can?`<div class="bka"><button type="button" data-mv="${esc(k.id)}">변경</button><button type="button" class="x" data-cx="${esc(k.id)}">취소</button></div>`:''}<div class="bke" hidden></div></div>`;
  async function mine(){$('#mErr').textContent='';$('#mErr').style.color='';try{const ph=$('#mPhone').value,cd=$('#mCode').value.trim(),j=await call({action:'mine',phone:ph,code:cd});M={...j,phone:ph,code:cd};
    $('#mList').innerHTML=j.list.length?j.list.map(bkH).join('')+`<p class="hint" style="margin-top:12px">변경·취소는 픽업 2일 전까지 · 문의 <a href="tel:${j.tel.replace(/\D/g,'')}">${esc(j.tel)}</a></p>`:'<p class="empty" style="margin-top:12px">다가오는 예약이 없어요</p>'}
   catch(e){$('#mErr').textContent=e.message;$('#mList').innerHTML=''}}
