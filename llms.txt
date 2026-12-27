@@ -4,5 +4,4 @@
 - [세이프키즈 매장 위치와 운영시간](https://safekidz.co.kr/#location) 경기도 광주시 도척면 도척윗로 302, 시즌 중 매일 오전 8시부터 다음 날 새벽 2시까지. 010-3991-2636.
 - [어린이 스키복·장비 대여](https://safekidz.co.kr/kids-rental/) 품목별 정상가와 피팅 예시. 스키스쿨 제휴가는 별도 확인.
 - [입점 스키스쿨 비교](https://safekidz.co.kr/ski-schools/) 아랑, 라온, 스키즈, H SKI LAB.
-- [장비 픽업 예약](https://safekidz.co.kr/pickup/) 곤지암 스키디하우스 앞 광장에서 장비를 전달하고 회수합니다. 장비 1대당 한 회차에 10,000원입니다.
-- [렌탈·픽업 이용과 취소](https://safekidz.co.kr/#rental-policy)
+- [렌탈 이용과 취소](https://safekidz.co.kr/#rental-policy)
