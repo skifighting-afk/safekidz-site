@@ -6,7 +6,7 @@ const repo='safekidz-site';
 const root=path.resolve(__dirname,'..');
 const digests={
   'inssa-site':'1bfbbdebb511f68fa689a9bbb038e8fb9ab41770940c1fcac45f67ed92e6dcf9',
-  'safekidz-site':'d3e338033271e49720ce0d16f0d7c6c11fc6edd66317d5b0f5a791e4ce0d4600'
+  'safekidz-site':'28b0b30e8bdf7ec0c8079fa5223652313c4f6233562d9c19b4b7b622450f7c71'
 };
 const failed={decision:'block',reason:'사이트 기본 검사를 완료하지 못했습니다. 본인이 수정한 파일과 .safety/check.cjs를 확인하세요. 다른 사람의 수정은 되돌리지 마세요.'};
 function check(dir,name) {

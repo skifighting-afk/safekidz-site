@@ -21,5 +21,5 @@ for(const file of pages){
 }
 assert.ok(read('index.html').includes('/pickup/'));
 const pickup=read('pickup/index.html');
-assert.ok(pickup.includes('/functions/v1/safekidz-pickup')&&pickup.includes('id="cal"'));
+assert.ok(pickup.includes('/functions/v1/safekidz-pickup')&&pickup.includes('id="mGo"')&&!pickup.includes("action:'prepare'"));
 console.log('OK · '+pages.length+' pages and booking entry');
